@@ -109,6 +109,9 @@ export function PlanEditor({ project, setProject }: { project: Project; setProje
     <div className="layout">
       <div>
         <p className="small">手绘可以代替视频。从空白平面点选房间名称，拖动图形，拉动圆点改变大小。名称会跟着房间一起移动。</p>
+        {!project.ownerConfirmation.topology && project.rooms.length > 0 ? (
+          <p className="banner warn" role="status">当前平面尚未确认拓扑。若来自旁白或模型假设，请当作示意草稿核对后再勾选确认。</p>
+        ) : null}
         <div className="grid-actions no-print" aria-label="房间">
           {ROOM_PRESETS.filter((preset) => preset.name !== "厕所").map((preset) => (
             <button key={preset.name} type="button" onClick={() => addNamedRoom(preset.name)}>{preset.name}</button>
@@ -322,6 +325,15 @@ export function PlanEditor({ project, setProject }: { project: Project; setProje
             <option value="door-smaller-or-similar">门并不大于宅内</option>
           </select>
         </label>
+        <h3>待落实的相邻关系</h3>
+        {project.pendingRelations.length === 0 ? <p className="small">没有尚未使用的相邻关系摘录。</p> : null}
+        {project.pendingRelations.map((relation) => (
+          <p key={relation.id} className="small">
+            {relation.fromName} 相对 {relation.toName}
+            {relation.direction ? "（" + ({ east: "东", south: "南", west: "西", north: "北" } as const)[relation.direction] + "侧）" : ""}
+            ：{relation.note}
+          </p>
+        ))}
         <h3>待落实的朝向</h3>
         {project.pendingClaims.length === 0 ? <p className="small">没有尚未落墙的朝向。</p> : null}
         {project.pendingClaims.map((claim) => (

@@ -74,7 +74,8 @@ export function analysisPrompt(): string {
     "evidenceQuote 必须是旁白或备注中的连续原文；只有画面里看得见、文字没写时，才用「画面」开头。",
     "不要输出坐标、米数或面积。一个房间的朝向不能推断其他房间。",
     "方位不清楚时 azimuthDeg 用 null。电梯没提到时 elevator.near 用 unknown，且 evidenceQuote 为空则不要下结论。",
-    "字段：rooms[{name,evidenceQuote,azimuthDeg}], relations[{fromName,toName,evidenceQuote}], furnishings[{roomName,kind,evidenceQuote}], elevator{near,evidenceQuote}, uncertainties[string], questions[string]。",
+    "相邻关系若原文写明东西南北，填写 relativeDirection 为 east/south/west/north，表示 fromName 在 toName 的那一侧；读不出则用 null，不要猜。",
+    "字段：rooms[{name,evidenceQuote,azimuthDeg}], relations[{fromName,toName,evidenceQuote,relativeDirection}], furnishings[{roomName,kind,evidenceQuote}], elevator{near,evidenceQuote}, uncertainties[string], questions[string]。",
     "kind 只能是 bed, sofa, desk, dining-table, stove, sink, mirror, toilet, wardrobe, tv。",
   ].join("");
 }

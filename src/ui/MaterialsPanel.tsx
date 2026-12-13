@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { buildLayoutDraft } from "../domain/layoutDraft";
 import { applyNarration } from "../domain/project";
 import { importVideoTo3dScene } from "../domain/videoTo3d";
 import { parseProjectJson } from "../domain/importExport";
@@ -141,12 +142,38 @@ export function MaterialsPanel({
         <button
           type="button"
           onClick={() => {
-            setProject(applyNarration(project, transcript));
-            onMessage("已按句式摘录文字。这不是视频分析，也没有新增房间尺寸。");
+            const next = applyNarration(project, transcript);
+            setProject(next);
+            const drafted = next.rooms.length > 0 && project.rooms.length === 0;
+            onMessage(
+              drafted
+                ? "已按句式摘录文字，并生成未确认的示意户型草稿。这不是视频分析，也不是实测。"
+                : "已按句式摘录文字。这不是视频分析。若已有带方位的相邻关系，可点「根据相邻关系生成示意草稿」。",
+            );
           }}
         >
           只摘录这段文字
         </button>
+        <button
+          type="button"
+          onClick={() => {
+            const result = buildLayoutDraft(project, {
+              replaceExisting: project.rooms.length > 0 && !project.ownerConfirmation.topology,
+              sourceLabel: "已写下的相邻关系",
+            });
+            if (!result.placed) {
+              onMessage(result.warnings.join(" ") || "没有生成示意草稿。");
+              return;
+            }
+            setProject(result.project);
+            onMessage(
+              ["已生成未确认的示意户型草稿。可在「户型」里拖动和改大小。", ...result.warnings].join(" "),
+            );
+          }}
+        >
+          根据相邻关系生成示意草稿
+        </button>
+        <p className="small">示意草稿只按已写下的东西南北相对关系摆房间，不编造实测尺寸，也不把未分析的视频画面说成已经看过。</p>
         <h3>视频</h3>
         <p className={configured ? "banner ok" : "banner warn"} role="status">
           {configured

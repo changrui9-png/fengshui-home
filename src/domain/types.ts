@@ -98,6 +98,8 @@ export interface PendingRelation {
   toName: string;
   note: string;
   evidenceId: string;
+  /** 有证据时：from 在 to 的这一侧。读不出则为 null。 */
+  direction: WallSide | null;
 }
 
 export interface EvidenceItem {

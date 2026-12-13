@@ -41,7 +41,7 @@ export function clarificationQuestions(project: Project): Clarification[] {
     list.push({
       id: "pending-rel",
       topic: "layout",
-      text: "旁白提到了谁在谁的哪一侧，但没有尺寸。这只保留为相邻关系，不会自动画出房间。",
+      text: "旁白或假设提到了谁在谁的哪一侧。可在「材料」里生成示意草稿，或已自动生成；草稿不是实测，拓扑确认前评估仍是预览。",
     });
   }
 
@@ -49,7 +49,7 @@ export function clarificationQuestions(project: Project): Clarification[] {
     list.push({
       id: "no-rooms",
       topic: "layout",
-      text: "还没有房间。可以手绘、导入 JSON，或把 video-to-3d 的 scene.json 读入为一间未定向的房间。",
+      text: "还没有房间。可以手绘、根据相邻关系生成示意草稿、导入 JSON，或把 video-to-3d 的 scene.json 读入为一间未定向的房间。",
     });
   }
 

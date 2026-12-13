@@ -76,14 +76,19 @@ describe("朝向", () => {
     expect(resolution.plusYBearingDeg).toBeNull();
   });
 
-  it("旁白摘录不创造房间尺寸", () => {
+  it("旁白摘录不创造实测尺寸，但可生成未确认示意草稿", () => {
     const project = applyNarration(createProject(), "主卧窗户朝南。我正对着窗户向外。家里挺舒服。厨房在客厅的南侧。");
-    expect(project.rooms).toHaveLength(0);
+    expect(project.scaleMode).toBe("schematic");
+    expect(project.ownerConfirmation.topology).toBe(false);
     expect(project.pendingClaims).toHaveLength(1);
     expect(project.pendingClaims[0].roomName).toBe("主卧");
     expect(project.pendingClaims[0].azimuthDeg).toBe(180);
     expect(project.pendingRelations).toHaveLength(1);
+    expect(project.pendingRelations[0].direction).toBe("south");
+    expect(project.rooms.map((room) => room.name).sort()).toEqual(["厨房", "客厅"]);
+    expect(project.rooms.every((room) => room.widthM > 0)).toBe(true);
     expect(project.ai.analyzed).toBe(false);
     expect(project.ai.note).toContain("没有视觉模型");
+    expect(project.evidence.some((item) => item.text.includes("不是自动视频解读"))).toBe(true);
   });
 });
