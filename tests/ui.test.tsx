@@ -21,6 +21,7 @@ describe("界面", () => {
     render(<App />);
     expect(screen.getByText(/自动视频解读尚未配置/)).toBeInTheDocument();
     expect(screen.getByText(/没有分析视频/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "根据相邻关系生成示意草稿" })).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "载入完整示例" }));
     expect(screen.getByText(/示例数据，不是真实住宅/)).toBeInTheDocument();
