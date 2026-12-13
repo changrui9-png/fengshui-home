@@ -1,5 +1,6 @@
 import { emptyElevator, suggestElevatorOutside } from "./elevator";
 import { uid } from "./ids";
+import { maybeAutoLayoutDraft } from "./layoutDraft";
 import { parseNarration } from "./transcript";
 import type { EvidenceItem, PendingClaim, Project, RoomUsage } from "./types";
 import { SCHEMA_VERSION } from "./types";
@@ -114,6 +115,7 @@ export function applyNarration(project: Project, text: string): Project {
       toName: relation.toName,
       note: relation.quote,
       evidenceId: evidence.id,
+      direction: relation.direction,
     });
   }
   if (parsed.elevatorNear) {
@@ -130,8 +132,20 @@ export function applyNarration(project: Project, text: string): Project {
       id: uid("ev"),
       kind: "narration",
       example: project.example,
-      text: `未采用：${warning}`,
+      text: "未采用：" + warning,
     });
+  }
+  const drafted = maybeAutoLayoutDraft(next, "旁白相邻关系");
+  if (drafted.placed) {
+    for (const warning of drafted.warnings) {
+      drafted.project.evidence.push({
+        id: uid("ev"),
+        kind: "plan",
+        example: project.example,
+        text: "示意草稿说明：" + warning,
+      });
+    }
+    return drafted.project;
   }
   return next;
 }
