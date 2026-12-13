@@ -154,6 +154,22 @@ export function parseProject(data: unknown): { ok: true; project: Project } | { 
     }
   }
 
+  if (Array.isArray(data.pendingRelations)) {
+    for (const relation of data.pendingRelations.slice(0, 40)) {
+      if (!isRecord(relation)) continue;
+      const rawDir = relation.direction;
+      const direction = rawDir === "east" || rawDir === "south" || rawDir === "west" || rawDir === "north" ? rawDir : null;
+      project.pendingRelations.push({
+        id: cleanText(relation.id, 40) || "rel",
+        fromName: cleanText(relation.fromName, 40),
+        toName: cleanText(relation.toName, 40),
+        note: cleanText(relation.note, 400),
+        evidenceId: cleanText(relation.evidenceId, 40),
+        direction,
+      });
+    }
+  }
+
   return { ok: true, project };
 }
 

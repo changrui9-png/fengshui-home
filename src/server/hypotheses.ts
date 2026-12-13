@@ -1,13 +1,14 @@
 import { cleanText } from "../domain/sanitize";
-import type { FurnishingKind, Project, RoomUsage } from "../domain/types";
+import type { FurnishingKind, Project, RoomUsage, WallSide } from "../domain/types";
 import { usageForName } from "../domain/project";
 import { uid } from "../domain/ids";
+import { directionFromNote, maybeAutoLayoutDraft } from "../domain/layoutDraft";
 
 const KINDS = new Set<FurnishingKind>(["bed", "sofa", "desk", "dining-table", "stove", "sink", "mirror", "toilet", "wardrobe", "tv"]);
 
 export interface AcceptedHypothesis {
   rooms: { name: string; usage: RoomUsage; evidenceQuote: string; azimuthDeg: number | null }[];
-  relations: { fromName: string; toName: string; evidenceQuote: string }[];
+  relations: { fromName: string; toName: string; evidenceQuote: string; direction: WallSide | null }[];
   furnishings: { roomName: string; kind: FurnishingKind; evidenceQuote: string }[];
   elevatorNear: "yes" | "no" | "unknown" | null;
   uncertainties: string[];
@@ -62,7 +63,20 @@ export function acceptHypotheses(transcript: string, notes: string, raw: unknown
       dropped.push("一条相邻关系缺少依据。");
       continue;
     }
-    accepted.relations.push({ fromName, toName, evidenceQuote: quote });
+    const rawDir = typeof row.relativeDirection === "string" ? row.relativeDirection : typeof row.direction === "string" ? row.direction : "";
+    const mapped =
+      rawDir === "east" || rawDir === "east-of" || rawDir === "东"
+        ? "east"
+        : rawDir === "south" || rawDir === "south-of" || rawDir === "南"
+          ? "south"
+          : rawDir === "west" || rawDir === "west-of" || rawDir === "西"
+            ? "west"
+            : rawDir === "north" || rawDir === "north-of" || rawDir === "北"
+              ? "north"
+              : directionFromNote(quote);
+    const fromQuote = directionFromNote(quote);
+    const direction = fromQuote && (!mapped || mapped === fromQuote) ? fromQuote : null;
+    accepted.relations.push({ fromName, toName, evidenceQuote: quote, direction });
   }
 
   const furnishings = Array.isArray(root.furnishings) ? root.furnishings.slice(0, 30) : [];
@@ -135,6 +149,7 @@ export function applyHypotheses(
       toName: relation.toName,
       note: relation.evidenceQuote,
       evidenceId: "ai",
+      direction: relation.direction,
     });
   }
   for (const item of accepted.furnishings) {
@@ -147,7 +162,14 @@ export function applyHypotheses(
   }
   if (accepted.elevatorNear) next.elevator.near = accepted.elevatorNear;
   for (const uncertainty of accepted.uncertainties) {
-    next.evidence.push({ id: uid("ev"), kind: "ai-hypothesis", example: false, text: `模型标明的不确定：${uncertainty}` });
+    next.evidence.push({ id: uid("ev"), kind: "ai-hypothesis", example: false, text: "模型标明的不确定：" + uncertainty });
+  }
+  const drafted = maybeAutoLayoutDraft(next, "模型假设中的相邻关系");
+  if (drafted.placed) {
+    for (const warning of drafted.warnings) {
+      drafted.project.evidence.push({ id: uid("ev"), kind: "ai-hypothesis", example: false, text: "示意草稿说明：" + warning });
+    }
+    return drafted.project;
   }
   return next;
 }
