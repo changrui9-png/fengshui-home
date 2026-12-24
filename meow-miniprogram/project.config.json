@@ -4,6 +4,10 @@
   "appid": "touristappid",
   "compileType": "miniprogram",
   "miniprogramRoot": "miniprogram/",
+  "libVersion": "latest",
+  "packOptions": {
+    "include": [{ "type": "folder", "value": "assets" }]
+  },
   "setting": {
     "es6": true,
     "minified": true,

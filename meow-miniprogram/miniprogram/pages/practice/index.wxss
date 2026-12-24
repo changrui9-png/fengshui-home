@@ -31,7 +31,7 @@
   background: #e9dccf;
   border-radius: 46rpx;
   overflow: hidden;
-  height: 40vh;
+  height: 42vh;
   max-height: 678rpx;
   min-height: 525rpx;
   flex-shrink: 0;
@@ -144,7 +144,7 @@
 .mic { width: 46rpx; height: 46rpx; margin-right: 15rpx; }
 .actions .active { background: #ce452e; font-size: 30rpx; }
 .record .stop { margin-right: 20rpx; }
-.actions .privacy { width: 100%; color: #897c71; font-size: 22rpx; height: 80rpx; }
+.actions .privacy { width: 100%; color: #77695e; font-size: 23rpx; height: 80rpx; }
 .lock { width: 17rpx; height: 14rpx; border: 2rpx solid currentColor; border-radius: 4rpx; margin: 4rpx 10rpx 0 0; position: relative; }
 .lock::before { content: ""; position: absolute; width: 8rpx; height: 8rpx; border: 2rpx solid currentColor; border-radius: 9rpx 9rpx 0 0; border-bottom: none; top: -10rpx; left: 1rpx; }
 .policy { margin-left: 18rpx; text-decoration: underline; }
