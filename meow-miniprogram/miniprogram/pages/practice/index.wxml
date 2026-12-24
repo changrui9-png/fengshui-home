@@ -8,11 +8,11 @@
   </view>
 
   <view class="portrait">
-    <image class="photo" src="/assets/images/{{cat.id}}.jpg" mode="aspectFill" aria-label="{{cat.name}}的{{cat.breed}}" />
-    <view class="ai">AI 生成</view>
+    <image class="photo" src="/assets/images/{{cat.id}}.jpg" mode="aspectFit" aria-label="{{cat.name}}的{{cat.breed}}全身照" />
     <view class="caption">
       <text class="name">{{cat.name}}</text>
       <text class="breed">{{cat.breed}}</text>
+      <text class="ai">AI 生成</text>
       <view class="count"><text class="current">0{{selected+1}}</text> / 06</view>
     </view>
   </view>
