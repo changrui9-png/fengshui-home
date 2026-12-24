@@ -29,7 +29,9 @@
         data-index="{{index}}" bindtap="select" disabled="{{phase !== 'idle'}}" hover-class="pressed"
         aria-label="{{item.name}}，{{item.breed}}{{selected === index ? '，已选中' : ''}}">
         <view class="ring">
-          <image class="avatar" mode="aspectFill" src="/assets/images/{{item.id}}.jpg" />
+          <view class="avatar">
+            <image class="face face-{{item.id}}" mode="aspectFit" src="/assets/images/{{item.id}}.jpg" />
+          </view>
         </view>
         <text>{{item.name}}</text>
       </button>

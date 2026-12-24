@@ -44,6 +44,6 @@
 
 六张猫咪全身图由 AI 生成，问好、撒娇、好奇、生气、求助、放松是模仿情境，非真实情绪判断，示范录音不对应照片所示猫种。实录来自 Freesound 的 sweet_niche、Sadiquecat、todorrobot、Luke100000、rareguy27，按 CC0 1.0 节选、调整音量。详见 [录音来源与许可](credits/audio.md) 和 [图片说明](credits/images.md)。
 
-可选：使用 Node.js 22 在本文件所在目录运行 `npm test`，不必运行 `npm install`。测试覆盖六段真实 WAV 交叉对比、音高与节奏、无效录音，以及模拟微信 API 的授权、播放、录音、中断、重试。已用微信 `miniprogram-compiler` 的 WCC/WCSC 编译实际 WXML/WXSS，配合页面 JS 在 Linux 无头 Chrome 中模拟渲染；这不是微信客户端截图，也没有使用真实手机麦克风。主包源文件约 1.10 MB，实际上传大小以开发者工具为准。
+可选：使用 Node.js 22 在本文件所在目录运行 `npm test`，不必运行 `npm install`。测试覆盖六段真实 WAV 交叉对比、音高与节奏、无效录音，以及模拟微信 API 的授权、播放、录音、中断、重试。已用微信 `miniprogram-compiler` 的 WCC/WCSC 编译实际 WXML/WXSS，配合页面 JS 在 Linux 无头 Chrome 中模拟渲染，检查四种屏幕尺寸下六种情境的全身图展示；这不是微信客户端截图，也没有使用真实手机麦克风。主包源文件约 1.09 MB，实际上传大小以开发者工具为准。
 
 微信官方文档：[协同与发布](https://developers.weixin.qq.com/miniprogram/dev/framework/quickstart/release.html) · [隐私协议开发指南](https://developers.weixin.qq.com/miniprogram/dev/framework/user-privacy/PrivacyAuthorize.html) · [录音参数](https://developers.weixin.qq.com/miniprogram/dev/api/media/recorder/RecorderManager.start.html) · [代码包限制](https://developers.weixin.qq.com/miniprogram/dev/framework/subpackages.html)
