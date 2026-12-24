@@ -1,0 +1,14 @@
+{
+  "projectname": "meow-miniprogram",
+  "description": "学猫叫 · 六种情境跟读练习",
+  "appid": "touristappid",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "miniprogram/",
+  "setting": {
+    "es6": true,
+    "minified": true,
+    "urlCheck": true,
+    "ignoreUploadUnusedFiles": false,
+    "ignoreDevUnusedFiles": false
+  }
+}

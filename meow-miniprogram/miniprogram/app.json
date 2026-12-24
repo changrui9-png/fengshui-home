@@ -1,0 +1,12 @@
+{
+  "pages": ["pages/practice/index"],
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTitleText": "学猫叫",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#faf7f1",
+    "pageOrientation": "portrait"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

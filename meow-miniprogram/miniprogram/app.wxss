@@ -1,0 +1,23 @@
+page {
+  background: #faf7f1;
+  color: #322a25;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+view, image, button { box-sizing: border-box; }
+button, button:not([size]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  color: inherit;
+  border-radius: 0;
+  line-height: 1.4;
+  font-weight: 500;
+  font-size: inherit;
+  width: auto;
+  overflow: visible;
+}
+button::after { border: none; }
+.pressed { opacity: .72; transform: scale(.98); }
