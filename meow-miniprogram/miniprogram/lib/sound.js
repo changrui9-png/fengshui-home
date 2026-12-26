@@ -1,12 +1,19 @@
-// All processing is local. Both the bundled examples and the recorder use PCM WAV.
+// All processing is local. Examples are WAV; live audio is signed 16-bit mono PCM.
 const RATE = 8000
 const FRAME = 320 // 40 ms, so even a low voice has several periods
 const STEP = 120
 const clamp = x => Math.min(1, Math.max(0, x))
 
-function decode(buffer) {
+function decode(buffer, rawPCM) {
   const view = new DataView(buffer)
   const tag = i => String.fromCharCode(...new Uint8Array(buffer, i, 4))
+  if (rawPCM && (buffer.byteLength < 4 || tag(0) !== 'RIFF')) {
+    const samples = new Float32Array(Math.floor(buffer.byteLength / 4))
+    for (let i = 0; i < samples.length; i++) {
+      samples[i] = (view.getInt16(i * 4, true) + view.getInt16(i * 4 + 2, true)) / 65536
+    }
+    return samples
+  }
   const u16 = i => view.getUint16(i, true)
   const u32 = i => view.getUint32(i, true)
   const invalid = new Error('无法解析录音，请在手机微信中重试')
@@ -76,8 +83,8 @@ function features(frame) {
   return { pitch, periodicity: max, color: corr.slice(1, 7) }
 }
 
-function analyze(buffer) {
-  const samples = decode(buffer)
+function analyze(buffer, rawPCM = false) {
+  const samples = decode(buffer, rawPCM)
   const frame = new Float32Array(FRAME)
   const energy = []
   let peak = 0
@@ -114,6 +121,11 @@ function analyze(buffer) {
   })
   return {
     frames, bars, median: tones[Math.floor(tones.length / 2)] || 0,
+    // Keep the untrimmed timing, including quiet lead-in and between calls.
+    envelope: {
+      levels: energy.map(rms => Math.pow(clamp((rms - gate) / (peak - gate)), 0.65)),
+      offsetMs: FRAME * 500 / RATE, stepMs: STEP * 1000 / RATE
+    },
     length: ((last - first) * STEP + FRAME) / RATE,
     seconds: (samples.length / RATE).toFixed(1)
   }

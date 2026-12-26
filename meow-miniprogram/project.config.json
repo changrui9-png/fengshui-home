@@ -1,6 +1,6 @@
 {
   "projectname": "meow-miniprogram",
-  "description": "学猫叫 · 六种情境跟读练习",
+  "description": "学猫叫 · 猫咪动作与声音跟读练习",
   "appid": "touristappid",
   "compileType": "miniprogram",
   "miniprogramRoot": "miniprogram/",

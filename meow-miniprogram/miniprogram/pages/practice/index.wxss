@@ -34,13 +34,20 @@
 }
 /* Keep the whole square photo inside the frame, with no clipped corners. */
 .photo {
+  position: relative;
   display: block;
-  width: 100%;
+  width: 650rpx;
   height: 650rpx;
   max-width: 42vh;
   max-height: 42vh;
   margin: 0 auto;
 }
+.still, .motion { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.motion { opacity: 0; }
+.motion.visible { opacity: 1; }
+/* The still photo stays under the canvas as a fallback. Hide it while WebGL
+   is drawing, otherwise a one-pixel mismatch leaves a second outline. */
+.photo.live .still { opacity: 0; }
 .ai {
   margin-left: 16rpx;
   color: #827366;
@@ -75,8 +82,8 @@
 }
 .options .option { flex-direction: column; color: #695e55; font-size: 26rpx; }
 .ring {
-  width: 102rpx;
-  height: 102rpx;
+  width: 90rpx;
+  height: 90rpx;
   border-radius: 50%;
   border: 4rpx solid transparent;
   padding: 4rpx;
@@ -91,6 +98,7 @@
 .face-angry { transform: scale(2.45) translate(-27%, -34%); }
 .face-distress { transform: scale(2.35) translate(-55%, -26%); }
 .face-purr { transform: scale(2.35) translate(-33%, -32%); }
+.face-laowu { transform: scale(2.35) translate(-26.5%, -33%); }
 .options .chosen { color: #e9541a; font-weight: 700; }
 .chosen .ring { border-color: #fc6a30; }
 .practice {
@@ -102,6 +110,9 @@
 .lesson { margin-bottom: 22rpx; }
 .call { color: #e6571e; font-size: 36rpx; font-weight: 750; line-height: 1.4; }
 .hint { color: #685c53; margin-left: 20rpx; font-size: 28rpx; }
+.annotated .lesson { margin-bottom: 6rpx; }
+.annotated .hint { font-size: 26rpx; margin-left: 8rpx; }
+.note { color: #806e61; font-size: 22rpx; margin-bottom: 14rpx; }
 .practice .listen { font-size: 29rpx; font-weight: 650; width: 100%; }
 .play-circle {
   background: #382e28;
