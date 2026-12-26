@@ -61,59 +61,59 @@ function pose(id, time, voice, effort, listen, position = 0) {
   const twitch = pulse(time % 3.75, 0.76, 0.19) - 0.36 * pulse(time % 3.75, 0.99, 0.17)
   const blink = relaxed ? 0 : pulse(time % 4.6, 1.5, 0.175) * (1 - 0.85 * effort)
   const sway = sin(time * 1.68) + 0.24 * sin(time * 3.2)
-  let x = 1.8 * sway, y = -2.2 * breath - 10 * listen
-  let tilt = 0.02 * sin(time * 1.35) + 0.12 * listen
+  let x = 1.1 * sway, y = -1.4 * breath - 5 * listen
+  let tilt = 0.014 * sin(time * 1.35) + 0.06 * listen
   let ear = 0.17 * twitch - 0.14 * listen
-  let stretch = 0.026 * breath + 0.02 * listen
-  let tx = 8 * sway, ty = 3 * cos(time * 1.9)
+  let stretch = 0.016 * breath + 0.012 * listen
+  let tx = 5 * sway, ty = 2 * cos(time * 1.9)
   let px = 0, py = 0
   let roundLip = 0
   switch (id) {
     case 'greet': // A forward step and quick tail salute.
-      y -= 14 * effort
-      tilt -= 0.065 * effort
-      px = -8 * effort
-      py = -18 * effort
-      tx += 18 * effort
-      ty -= 8 * effort
+      y -= 9 * effort
+      tilt -= 0.045 * effort
+      px = -6 * effort
+      py = -12 * effort
+      tx += 12 * effort
+      ty -= 5 * effort
       break
     case 'plead':
-      tilt += 0.14 * effort
-      x += 9 * effort
-      y -= 7 * effort
-      px = 12 * effort
-      py = -28 * effort
-      tx += 16 * effort
+      tilt += 0.08 * effort
+      x += 6 * effort
+      y -= 5 * effort
+      px = 8 * effort
+      py = -16 * effort
+      tx += 10 * effort
       break
     case 'curious':
-      tilt -= 0.22 * effort
-      x += 13 * effort
-      ear += 0.15 * effort
-      px = 12 * effort
-      py = -16 * effort
-      tx -= 9 * effort
+      tilt -= 0.12 * effort
+      x += 8 * effort
+      ear += 0.12 * effort
+      px = 8 * effort
+      py = -10 * effort
+      tx -= 6 * effort
       break
     case 'angry': // The extra anchor here is the arch of the back.
-      y += 10 * effort
-      ear += 0.24 * effort
-      py = -17 * effort
-      tx += 18 * effort * sin(9 * time)
-      stretch += 0.057 * effort
+      y += 6 * effort
+      ear += 0.16 * effort
+      py = -10 * effort
+      tx += 10 * effort * sin(9 * time)
+      stretch += 0.032 * effort
       break
     case 'distress': // Each call lifts the chin separately.
-      y -= 21 * effort
-      tilt -= 0.095 * effort
-      ear -= 0.12 * effort
-      py = -11 * effort
-      ty -= 8 * effort
+      y -= 12 * effort
+      tilt -= 0.06 * effort
+      ear -= 0.1 * effort
+      py = -7 * effort
+      ty -= 5 * effort
       break
     case 'purr': // Closed eyes; the jaw and throat hum, rather than shouting.
-      y -= 6 * effort + 1.1 * voice * sin(37 * time)
-      tilt += 0.07 * effort
-      stretch += effort * (0.036 + 0.012 * sin(30 * time))
-      px = -16 * effort
-      py = 11 * effort
-      tx -= 12 * effort
+      y -= 4 * effort + 0.7 * voice * sin(37 * time)
+      tilt += 0.04 * effort
+      stretch += effort * (0.022 + 0.008 * sin(30 * time))
+      px = -10 * effort
+      py = 7 * effort
+      tx -= 8 * effort
       break
     case 'laowu': {
       // Follow the two syllables of this particular recording, not a loop.
@@ -121,13 +121,13 @@ function pose(id, time, voice, effort, listen, position = 0) {
       const slide = clamp((position - 2.3) / 0.41)
       roundLip = turn * effort
       voice *= (1.08 - 0.43 * pulse(position, 1.52, 0.42)) * (1 - slide)
-      y += effort * (7 - 14 * turn + 11 * slide)
-      tilt -= 0.04 * effort
-      ear += 0.11 * effort
-      stretch += 0.055 * effort
-      py = -8 * effort
+      y += effort * (4 - 8 * turn + 6 * slide)
+      tilt -= 0.03 * effort
+      ear += 0.09 * effort
+      stretch += 0.032 * effort
+      py = -6 * effort
       px = -2 * effort
-      ty -= 4 * effort
+      ty -= 3 * effort
       break
     }
   }

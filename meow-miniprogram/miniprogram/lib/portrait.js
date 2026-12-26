@@ -39,18 +39,21 @@ float eyelid(vec2 diff, vec2 down) {
 void main() {
   vec2 edge = min(point, 720. - point);
   float inside = smoothstep(0., 52., min(edge.x, edge.y));
-  vec2 p = point - inside * (tips.xy * weight(point, tail) + tips.zw * weight(point, paw));
-  p -= (p - body.xy) * flex.w * weight(p, body);
+  // Only cat pixels move. Background walls and floor stay put.
+  float cat = texture2D(matte, point / 720.).r;
+  float move = inside * smoothstep(.38, .78, cat);
+  vec2 p = point - move * (tips.xy * weight(point, tail) + tips.zw * weight(point, paw));
+  p -= (p - body.xy) * flex.w * weight(p, body) * move;
   vec2 local = p - head.xy;
-  vec2 shifted = local - headMove.xy;
-  float angle = headMove.z;
-  vec2 rotated = (cos(angle) * shifted - sin(angle) * turn(shifted)) / (1. + headMove.w);
-  float mask = 1. - smoothstep(.52, 1.25, length(local / head.zw));
-  p = head.xy + mix(local, rotated, mask * inside);
+  vec2 shifted = local - headMove.xy * move;
+  float angle = headMove.z * move;
+  vec2 rotated = (cos(angle) * shifted - sin(angle) * turn(shifted)) / (1. + headMove.w * move);
+  float mask = 1. - smoothstep(.48, 1.05, length(local / head.zw));
+  p = head.xy + mix(local, rotated, mask * move);
 
   vec2 left = p - ears.xy, right = p - ears.zw;
   vec2 pivot = vec2(0., 64.);
-  p += flex.z * (turn(left - pivot) * falloff(left / 58.) - turn(right - pivot) * falloff(right / 58.));
+  p += move * flex.z * (turn(left - pivot) * falloff(left / 58.) - turn(right - pivot) * falloff(right / 58.));
   vec2 across = normalize(eyes.zw - eyes.xy), down = turn(across);
   if (flex.y > 0.) {
     p += down * flex.y * (eyelid(p - eyes.xy, down) + eyelid(p - eyes.zw, down));
@@ -65,16 +68,16 @@ void main() {
   float tongue = 0.;
   if (mouth.w > 0.) {
     // Use the photographed teeth, tongue and fur; close the jaw between calls.
-    float closeBy = depth * (.91 - 1.06 * jaw);
+    float closeBy = depth * (.82 - .88 * jaw);
     float seam = lip.y + .63 * closeBy;
     float slope = mix(2., depth, jaw);
     float fold = 2. * smoothstep(-slope, slope, seam) - 1.;
     p += down * closeBy * (fold + .63) * maskX * maskY;
-    p += across * lip.x * roundLip * .58 * maskX * maskY;
+    p += across * lip.x * roundLip * .5 * maskX * maskY;
   } else {
     // For closed-mouth portraits, lower the chin around a soft tapered opening.
     float drop = depth * jaw;
-    p -= down * drop * 1.45 * maskX * maskY * smoothstep(-4., 8., lip.y);
+    p -= down * drop * 1.12 * maskX * maskY * smoothstep(-4., 8., lip.y);
     vec2 uv = vec2(lip.x / mouth.z, (lip.y - drop * .63) / max(.5, drop));
     uv.x *= 1. + .28 * uv.y;
     opening = smoothstep(.05, .31, jaw) * (1. - smoothstep(.79, 1.1, length(uv)));
@@ -82,8 +85,8 @@ void main() {
   }
   // Warp only pixels that belong to the cat before or after the move.
   // A low matte threshold used to drag window frames and leave pale tails.
-  float coverage = max(texture2D(matte, p / 720.).r, texture2D(matte, point / 720.).r);
-  vec3 color = mix(texture2D(photo, point / 720.).rgb, texture2D(photo, p / 720.).rgb, smoothstep(.28, .62, coverage));
+  float coverage = min(cat, texture2D(matte, p / 720.).r);
+  vec3 color = mix(texture2D(photo, point / 720.).rgb, texture2D(photo, p / 720.).rgb, smoothstep(.32, .72, coverage));
   vec3 inner = mix(vec3(.14, .06, .07), vec3(.71, .34, .37), tongue);
   gl_FragColor = vec4(mix(color, inner, opening), opacity);
 }`
